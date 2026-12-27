@@ -1,46 +1,73 @@
 <% layout("/layouts/boilerplate") %> 
 <body>
-  <style>
-    #filters {
-      border: 1.5px solid;
-      border-radius: 20px;
-      padding: 0rem 0.5rem 0rem 0.5rem;
-      margin-top: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .filter {
-      text-align: center;
-      margin-right: 1.5rem;
-      margin-top: 1rem;
-      opacity: 0.8;
-    }
-
-    .filter:hover{
-      opacity: 1;
-      cursor: pointer;
-    }
-
-    .filter p {
-      font-size: 1rem;
-    }
-
-    .tax-info {
-      display: none;
-    }
-
-   .tax-toggle{
-    border: 1px solid black;
-    border-radius: 2rem;
-    height: 3rem;
-    padding: 1rem;
-    margin-left: 5rem;
+  
+<style>
+  #filters {
+    border: 1.5px solid #000000;
+    border-radius: 20px;
+    padding: 0.65rem 1rem;
+    margin-top: 1rem;
     display: flex;
     align-items: center;
-   }
-  </style>
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 1.25rem;
+    scrollbar-width: none;
+  }
+
+  #filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    flex: 0 0 auto;
+    text-align: center;
+    margin-top: 0;
+    margin-right: 0;
+    opacity: 0.8;
+    min-width: 4.5rem;
+    white-space: nowrap;
+  }
+
+  .filter:hover {
+    opacity: 1;
+    cursor: pointer;
+  }
+
+  .filter p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+  }
+
+  .tax-info {
+    display: none;
+  }
+
+  .tax-toggle {
+    flex: 0 0 auto;
+    border: 1px solid #000000;
+    border-radius: 2rem;
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 767.98px) {
+    #filters {
+      gap: 0.9rem;
+      padding: 0.6rem 0.75rem;
+    }
+
+    .tax-toggle {
+      margin-left: 0.25rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.85rem;
+    }
+  }
+</style>
 
 <div id="filters">
   <div class="filter">
