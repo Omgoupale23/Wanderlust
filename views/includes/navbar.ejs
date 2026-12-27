@@ -18,11 +18,19 @@
     width: 25rem;
   }
 
-  .nav-link{
-    border: 0.5px solid black;
-    border-radius: 0px;
-    margin: 0.5rem;
-  }
+.nav-link {
+  border: 1px solid #000000;
+  border-radius: 0;
+  margin: 0 0.35rem;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
 </style>
 
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
