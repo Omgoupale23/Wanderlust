@@ -618,3 +618,72 @@ html[data-theme="dark"] .btn-dark:focus-visible {
   color: #f3f4f6 !important;
   border-color: #f3f4f6 !important;
 }
+
+/* ===== Mapbox Popup (Light + Dark Mode) ===== */
+.mapboxgl-popup-content {
+  padding: 0.85rem 1.85rem 0.75rem 1rem !important;
+  border-radius: 0 !important;
+  border: 1px solid #000000;
+  color: #111111 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18) !important;
+}
+
+.mapboxgl-popup-content h4,
+.mapboxgl-popup-content h5,
+.mapboxgl-popup-content p {
+  color: #111111 !important;
+  margin-bottom: 0.25rem;
+}
+
+.mapboxgl-popup-content p:last-child {
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.mapboxgl-popup-close-button {
+  color: #111111 !important;
+  font-size: 1.1rem;
+  padding: 0.2rem 0.45rem !important;
+  outline: none !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.mapboxgl-popup-close-button:focus-visible {
+  outline: 1.5px solid #fe424d !important;
+}
+
+html[data-theme="dark"] .mapboxgl-popup-content {
+  background-color: #14171c !important;
+  color: #f3f4f6 !important;
+  border: 1px solid #4b5563 !important;
+}
+
+html[data-theme="dark"] .mapboxgl-popup-content h4,
+html[data-theme="dark"] .mapboxgl-popup-content h5,
+html[data-theme="dark"] .mapboxgl-popup-content p,
+html[data-theme="dark"] .mapboxgl-popup-close-button {
+  color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] .mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip,
+html[data-theme="dark"] .mapboxgl-popup-anchor-bottom-left .mapboxgl-popup-tip,
+html[data-theme="dark"] .mapboxgl-popup-anchor-bottom-right .mapboxgl-popup-tip {
+  border-top-color: #14171c !important;
+}
+
+html[data-theme="dark"] .mapboxgl-popup-anchor-top .mapboxgl-popup-tip,
+html[data-theme="dark"] .mapboxgl-popup-anchor-top-left .mapboxgl-popup-tip,
+html[data-theme="dark"] .mapboxgl-popup-anchor-top-right .mapboxgl-popup-tip {
+  border-bottom-color: #14171c !important;
+}
+
+html[data-theme="dark"] .mapboxgl-popup-anchor-left .mapboxgl-popup-tip {
+  border-right-color: #14171c !important;
+}
+
+html[data-theme="dark"] .mapboxgl-popup-anchor-right .mapboxgl-popup-tip {
+  border-left-color: #14171c !important;
+}
