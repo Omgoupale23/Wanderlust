@@ -1,14 +1,31 @@
-<footer>
-  <div class="f-info">
-    <div class="f-info-socials">
-      <i class="fa-brands fa-square-facebook"></i>
-      <i class="fa-brands fa-square-instagram"></i>
-      <i class="fa-brands fa-square-linkedin"></i>
-    </div>
-    <div class="f-info-brand">&copy;Wanderlust Pvt. Ltd.</div>
-    <div class="f-info-links">
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
+<footer class="wl-footer border-top">
+  <div class="container py-4">
+    <div class="row gy-3 align-items-center justify-content-between">
+      <div class="col-12 col-md-auto d-flex align-items-center justify-content-center justify-content-md-start gap-2">
+        <a href="/listings" class="wl-footer-brand">
+          <i class="fa-regular fa-compass"></i>
+          <span>Wanderlust</span>
+        </a>
+        <span class="wl-footer-copy">&copy; <%= new Date().getFullYear() %> Wanderlust Pvt. Ltd.</span>
+      </div>
+
+      <div class="col-12 col-md-auto d-flex align-items-center justify-content-center gap-2">
+        <a href="https://www.instagram.com/omgouoale_clicks/" target="_blank" rel="noopener noreferrer" class="wl-footer-btn" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://github.com/Omgoupale23/Wanderlust" target="_blank" rel="noopener noreferrer" class="wl-footer-btn" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="wl-footer-btn" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+      </div>
+
+      <div class="col-12 col-md-auto d-flex align-items-center justify-content-center justify-content-md-end gap-2">
+        <a href="/listings" class="wl-footer-link">Explore</a>
+        <a href="/privacy" class="wl-footer-link">Privacy</a>
+        <a href="/terms" class="wl-footer-link">Terms</a>
+      </div>
     </div>
   </div>
 </footer>

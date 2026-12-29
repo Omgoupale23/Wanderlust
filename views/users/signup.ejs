@@ -1,40 +1,97 @@
 <% layout("/layouts/boilerplate") %>
-<div class="row mt-3">
-  <h1 class="col-6 offset-3">Signup for Wanderlust</h1>
-  <div class="col-6 offset-3">
-    <form action="/signup" method="POST" class="needs-validation" novalidate>
-      <div class="mb-3">
-        <label for="username" class="from-label">Username</label>
-        <input
-          name="username"
-          id="username"
-          type="text"
-          class="form-control"
-          required
-        />
-        <div class="valid-feedback">Looks good!</div>
-      </div>
-      <div class="mb-3">
-        <label for="emial" class="from-label">Email</label>
-        <input
-          name="email"
-          id="email"
-          type="email"
-          class="form-control"
-          required
-        />
-      </div>
-      <div class="mb-3">
-        <label for="password" class="from-label">Password</label>
-        <input
-          name="password"
-          id="password"
-          type="password"
-          class="form-control"
-          required
-        />
-      </div>
-      <button class="btn btn-success">Sign-Up</button>
-    </form>
-  </div>
+
+<div class="auth-shell">
+  <section class="auth-brand-panel">
+    <a href="/listings" class="auth-brand-mark">
+      <i class="fa-regular fa-compass"></i>
+      <span>Wanderlust</span>
+    </a>
+    <div>
+      <h2 class="fw-bold mb-2">Host spaces or plan your next escape.</h2>
+      <p class="mb-0 text-light-emphasis">Create an account to publish listings and leave verified reviews.</p>
+    </div>
+    <small class="text-secondary">
+      Back to <a href="/listings" class="text-white">Explore listings</a>
+    </small>
+  </section>
+
+  <section class="auth-form-panel">
+    <div class="auth-card">
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-subtitle">Join Wanderlust in a few seconds.</p>
+
+      <form action="/signup" method="POST" class="needs-validation" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label fw-medium">Username</label>
+          <input
+            type="text"
+            name="username"
+            id="username"
+            class="form-control"
+            autocomplete="username"
+            required
+          />
+          <div class="invalid-feedback">Please choose a username.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label fw-medium">Email</label>
+          <input
+            type="email"
+            name="email"
+            id="email"
+            class="form-control"
+            autocomplete="email"
+            required
+          />
+          <div class="invalid-feedback">Please enter a valid email.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label fw-medium">Password</label>
+          <div class="input-group">
+            <input
+              type="password"
+              name="password"
+              id="password"
+              class="form-control"
+              autocomplete="new-password"
+              required
+            />
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              id="togglePassword"
+              aria-label="Show password"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <div class="invalid-feedback">Please create a password.</div>
+        </div>
+
+        <button type="submit" class="auth-submit-btn">Sign Up</button>
+      </form>
+
+      <p class="auth-footer-text">
+        Already have an account? <a href="/login">Log in</a>
+      </p>
+    </div>
+  </section>
 </div>
+
+<script>
+  (() => {
+    const toggleBtn = document.getElementById("togglePassword");
+    const pwdInput = document.getElementById("password");
+    if (!toggleBtn || !pwdInput) return;
+
+    toggleBtn.addEventListener("click", () => {
+      const show = pwdInput.type === "password";
+      pwdInput.type = show ? "text" : "password";
+      toggleBtn.innerHTML = show
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+    });
+  })();
+</script>

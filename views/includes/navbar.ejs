@@ -1,26 +1,35 @@
 <style>
+  .wl-nav-search {
+    flex: 1 1 auto;
+    max-width: 28rem;
+    min-width: 0;
+  }
+
+  .search-inp {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #000000;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.9rem;
+  }
+
   .btn-search {
+    flex: 0 0 auto;
     background-color: #fe424d;
     color: #ffffff;
+    border: none;
     border-radius: 25px;
-    min-width: 4rem;
+    padding: 0.4rem 0.95rem;
     white-space: nowrap;
   }
 
   .btn-search:hover {
-    background-color: #fe424d;
+    background-color: #e0313d;
     color: #ffffff;
   }
 
-  .search-inp {
-    border: 1px solid #000000;
-    border-radius: 25px;
-    font-size: 1rem;
-    width: min(25rem, 100%);
-    min-width: 0;
-  }
-
-  .nav-link {
+  .navbar .nav-link {
     border: 1px solid #000000;
     border-radius: 0;
     margin: 0 0.35rem;
@@ -28,31 +37,185 @@
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  .nav-link:hover,
-  .nav-link:focus-visible {
+  .navbar .nav-link:hover,
+  .navbar .nav-link:focus-visible {
     background-color: #000000 !important;
     color: #ffffff !important;
   }
 
-  @media (max-width: 767.98px) {
-    .navbar-collapse {
-      background-color: #ffffff;
-      padding-bottom: 0.75rem;
+  /* ===== Sliding Sun/Moon Theme Toggle (exact pixel geometry) ===== */
+  .wl-theme-switch {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    user-select: none;
+    flex: 0 0 auto;
+    line-height: 0;
+  }
+
+  .wl-theme-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .wl-theme-track {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 64px;
+    height: 34px;
+    padding: 0 3px;
+    border: 2px solid #000000;
+    border-radius: 999px;
+    background-color: #ffffff;
+    overflow: hidden;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .wl-theme-thumb {
+    box-sizing: border-box;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #111111;
+    transform: translateX(0);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .wl-theme-icon {
+  position: absolute !important;
+  top: 3px !important;
+  z-index: 2;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  transform: none !important;
+  pointer-events: none;
+  transition: color 0.25s ease;
+}
+
+.wl-theme-icon::before {
+  display: block;
+  line-height: 1;
+}
+
+.wl-icon-sun {
+  left: 3px !important;
+  color: #ffffff;
+}
+
+.wl-icon-moon {
+  right: 3px !important;
+  color: #555555;
+}
+
+  .wl-theme-input:checked + .wl-theme-track {
+    background-color: #1b1f26;
+    border-color: #4b5563;
+  }
+
+  .wl-theme-input:checked + .wl-theme-track .wl-theme-thumb {
+    transform: translateX(30px);
+    background-color: #fe424d;
+  }
+
+  .wl-theme-input:checked + .wl-theme-track .wl-icon-sun {
+    color: #8b949e;
+  }
+
+  .wl-theme-input:checked + .wl-theme-track .wl-icon-moon {
+    color: #ffffff;
+  }
+
+  .wl-theme-input:focus-visible + .wl-theme-track {
+    outline: 2px solid #fe424d;
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 768px) {
+    .navbar .container-fluid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.75rem;
     }
 
-    .navbar form[role="search"] {
-      width: 100%;
-      margin: 0.5rem 0;
+    .wl-nav-left {
+      display: flex;
+      align-items: center;
+      justify-self: start;
+      gap: 0.25rem;
+    }
+
+    .wl-nav-search {
+      grid-column: 2;
+      justify-self: center;
+      width: 26rem;
+    }
+
+    .wl-nav-right {
+      display: flex !important;
+      align-items: center;
+      justify-content: flex-end;
+      justify-self: end;
+      gap: 0.45rem;
+      flex-basis: auto !important;
+      flex-grow: 0 !important;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .wl-nav-search {
+      max-width: none;
     }
 
     .search-inp {
-      flex: 1 1 auto;
-      width: auto;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+    }
+
+    .btn-search {
+      padding: 0.3rem 0.7rem;
+    }
+
+    .navbar-collapse {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: #ffffff;
+      border-bottom: 1px solid #dee2e6;
+      padding: 0.75rem 1rem;
+      z-index: 1050;
+    }
+
+    .wl-theme-switch {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.6rem;
     }
 
     .navbar .navbar-nav {
       gap: 0.5rem;
-      padding-top: 0.5rem;
     }
 
     .navbar .nav-link {
@@ -63,36 +226,113 @@
 </style>
 
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+  <div class="container-fluid flex-nowrap gap-2">
+    <div class="wl-nav-left d-flex align-items-center">
+      <a class="navbar-brand m-0 me-2" href="/listings">
+        <i class="fa-regular fa-compass"></i>
+      </a>
+      <div class="d-none d-md-flex align-items-center">
+        <div class="navbar-nav flex-row align-items-center">
+          <a class="nav-link" href="/listings">Explore</a>
+          <a class="nav-link" href="/listings/new">Airbnb your home</a>
+        </div>
+      </div>
+    </div>
+
+    <form
+      action="/listings"
+      method="GET"
+      role="search"
+      class="d-flex align-items-center wl-nav-search"
+    >
+      <input
+        type="search"
+        name="q"
+        class="form-control search-inp"
+        placeholder="Search"
+        aria-label="Search destinations"
+      />
+      <button class="btn btn-search ms-1" type="submit" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </form>
+
     <button
       class="navbar-toggler"
       type="button"
       data-bs-toggle="collapse"
-      data-bs-target="#navbarNavAltMarkup"
+      data-bs-target="#navbarNavMobile"
+      aria-controls="navbarNavMobile"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
     >
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
-        <a class="nav-link" href="/listings"><b>Explore</b></a>
-      </div>
-      <div class="navbar-nav ms-auto">
-    <form class="d-flex" role="search">
-      <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations here..." aria-label="Search"/>
-      <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-    </form>
-      </div>
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/listings/new"><b>Airbnb your home</b></a>
-        <% if(!currUser) { %>
-        <a class="nav-link" href="/signup"><b>Sign-Up</b></a>
-        <a class="nav-link" href="/login"><b>Log-In</b></a>
+
+    <div class="wl-nav-right collapse navbar-collapse" id="navbarNavMobile">
+      <label
+        class="wl-theme-switch d-none d-md-inline-flex"
+        for="wlThemeToggleNav"
+        title="Switch light or dark mode"
+      >
+        <input
+          type="checkbox"
+          id="wlThemeToggleNav"
+          class="wl-theme-input"
+          aria-label="Toggle dark mode"
+        />
+        <span class="wl-theme-track">
+          <span class="wl-theme-thumb"></span>
+          <i class="fa-solid fa-sun wl-theme-icon wl-icon-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon wl-theme-icon wl-icon-moon" aria-hidden="true"></i>
+        </span>
+      </label>
+
+      <div class="navbar-nav align-items-md-center">
+        <a class="nav-link d-md-none" href="/listings">Explore</a>
+        <a class="nav-link d-md-none" href="/listings/new">Airbnb your home</a>
+        <% const currentUser = typeof currUser !== "undefined" ? currUser : null; %>
+        <% if (!currentUser) { %>
+          <a class="nav-link" href="/signup">Sign-Up</a>
+          <a class="nav-link" href="/login">Log-In</a>
+        <% } else { %>
+          <a class="nav-link" href="/logout">Log-Out</a>
         <% } %>
-        <% if(currUser) { %>
-        <a class="nav-link" href="/logout"><b>Log-Out</b></a>
-         <% } %>
       </div>
     </div>
   </div>
 </nav>
+
+<script>
+  (() => {
+    const syncToggles = (theme) => {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.querySelectorAll(".wl-theme-input").forEach((input) => {
+        input.checked = theme === "dark";
+      });
+    };
+
+    const getInitialTheme = () => {
+      try {
+        const saved = localStorage.getItem("wl-theme");
+        if (saved === "dark" || saved === "light") return saved;
+      } catch (_) {}
+      return document.documentElement.getAttribute("data-theme") === "dark"
+        ? "dark"
+        : "light";
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      syncToggles(getInitialTheme());
+    });
+
+    document.addEventListener("change", (e) => {
+      if (!e.target.classList.contains("wl-theme-input")) return;
+      const next = e.target.checked ? "dark" : "light";
+      try {
+        localStorage.setItem("wl-theme", next);
+      } catch (_) {}
+      syncToggles(next);
+    });
+  })();
+</script>

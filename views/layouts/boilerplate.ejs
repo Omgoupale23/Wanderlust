@@ -29,15 +29,153 @@
       rel="stylesheet"
     />
     <link href="/css/rating.css" rel="stylesheet" /> 
+    <% if (typeof hideNavbar !== "undefined" && hideNavbar) { %>
+
+      <script>
+  (() => {
+    try {
+      const saved = localStorage.getItem("wl-theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (_) {}
+  })();
+</script>
+
+  <style>
+    .auth-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background-color: #f7f7f7;
+    }
+
+    .auth-brand-panel {
+      background-color: #111111;
+      color: #ffffff;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .auth-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .auth-brand-mark i {
+      color: #fe424d;
+      font-size: 1.5rem;
+    }
+
+    .auth-form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background-color: #ffffff;
+      border: 1px solid #e2e2e2;
+      border-radius: 16px;
+      padding: 2.25rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .auth-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 0.35rem;
+    }
+
+    .auth-subtitle {
+      color: #555555;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .auth-card .form-control {
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #c9c9c9;
+    }
+
+    .auth-card .form-control:focus {
+      border-color: #111111;
+      box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12);
+    }
+
+    .auth-card .input-group .btn,
+    .auth-card .input-group .btn:hover {
+      background-color: #ffffff !important;
+      color: #111111 !important;
+      border-color: #c9c9c9 !important;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #111111;
+      background-color: #111111;
+      color: #ffffff;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .auth-submit-btn:hover,
+    .auth-submit-btn:focus-visible {
+      background-color: #fe424d !important;
+      border-color: #fe424d !important;
+      color: #ffffff !important;
+    }
+
+    .auth-footer-text {
+      margin-top: 1.25rem;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #555555;
+    }
+
+    .auth-footer-text a {
+      color: #111111;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .auth-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-brand-panel {
+        padding: 1.5rem;
+        gap: 1rem;
+      }
+    }
+  </style>
+<% } %>
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.37.0/mapbox-gl.js"></script>
   </head>
   <body>
     <% if (typeof hideNavbar === "undefined" || !hideNavbar) { %>
   <%- include("../includes/navbar.ejs") %>
 <% } %>
-    <div class="container">
-      <%- include("../includes/flash.ejs") %> <%- body %>
-    </div>
+   <div class="<%= (typeof hideNavbar !== 'undefined' && hideNavbar) ? 'container-fluid p-0' : 'container' %>">
+  <%- include("../includes/flash.ejs") %>
+  <%- body %>
+  </div>
     <%- include("../includes/footer.ejs") %>
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
