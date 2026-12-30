@@ -619,7 +619,6 @@ html[data-theme="dark"] .btn-dark:focus-visible {
   border-color: #f3f4f6 !important;
 }
 
-/* ===== Mapbox Popup (Light + Dark Mode) ===== */
 .mapboxgl-popup-content {
   padding: 0.85rem 1.85rem 0.75rem 1rem !important;
   border-radius: 0 !important;
@@ -686,4 +685,47 @@ html[data-theme="dark"] .mapboxgl-popup-anchor-left .mapboxgl-popup-tip {
 
 html[data-theme="dark"] .mapboxgl-popup-anchor-right .mapboxgl-popup-tip {
   border-left-color: #14171c !important;
+}
+
+html[data-theme="dark"] .auth-title {
+  color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] .auth-subtitle,
+html[data-theme="dark"] .auth-footer-text {
+  color: #9ca3af !important;
+}
+
+html[data-theme="dark"] .auth-footer-text a {
+  color: #ffffff !important;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+html[data-theme="dark"] .auth-footer-text a:hover {
+  color: #fe424d !important;
+}
+
+html[data-theme="dark"] .auth-card #togglePassword {
+  background-color: #1f242c !important;
+  color: #f3f4f6 !important;
+  border-color: #374151 !important;
+}
+
+html[data-theme="dark"] .auth-card #togglePassword:hover {
+  background-color: #2b313b !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .auth-submit-btn {
+  background-color: #f3f4f6 !important;
+  color: #111111 !important;
+  border: 1px solid #f3f4f6 !important;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .auth-submit-btn:hover {
+  background-color: #14171c !important;
+  color: #f3f4f6 !important;
+  border-color: #f3f4f6 !important;
 }
